@@ -1,28 +1,29 @@
-import { Navbar } from './components/sections/Navbar';
-import { Hero } from './components/sections/Hero';
-import { Skills } from './components/sections/Skills';
-import { Projects } from './components/sections/Projects';
-import { GithubCta } from './components/sections/GithubCta';
-import { Contact } from './components/sections/Contact';
-import { Footer } from './components/sections/Footer';
-import { LanguageProvider } from './context/LanguageContext';
+import { useEffect } from 'react'
+import { LanguageProvider } from './i18n/LanguageProvider'
+import { CustomCursor } from './components/CustomCursor'
+import { Header } from './components/Header'
+import { Hero } from './sections/Hero'
+import { GraffitiSlideshow } from './sections/GraffitiSlideshow'
+import { ProjectsTv } from './sections/ProjectsTv'
+import { Footer } from './sections/Footer'
 
-function App() {
+export default function App() {
+  // Sections are rendered by React, so the browser cannot resolve a URL hash on load by itself.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-surface selection:bg-primary/30 selection:text-white">
-        <Navbar />
-        <main>
-          <Hero />
-          <Skills />
-          <Projects />
-          <GithubCta />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
+      <CustomCursor />
+      <Header />
+      <main className="overflow-x-clip">
+        <Hero />
+        <ProjectsTv />
+        <GraffitiSlideshow />
+      </main>
+      <Footer />
     </LanguageProvider>
   )
 }
-
-export default App
